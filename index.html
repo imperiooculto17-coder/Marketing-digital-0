@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Digital Para Iniciantes</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:url("https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1600&q=80")
+  no-repeat center/cover;
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:center;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.84);
+  z-index:1;
+}
+
+/* CONTAINER */
+
+.container{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:700px;
+  min-height:100vh;
+  padding:24px 18px 50px;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+}
+
+/* BADGE */
+
+.badge{
+  background:#ff2e2e;
+  display:inline-block;
+  padding:10px 22px;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:18px;
+  box-shadow:0 0 20px rgba(255,0,0,.5);
+  animation:pulseBadge 1.8s infinite;
+}
+
+/* TÍTULO */
+
+h1{
+  font-size:40px;
+  line-height:1.1;
+  margin:0 0 18px;
+  font-weight:900;
+  text-shadow:2px 2px 8px rgba(0,0,0,.8);
+}
+
+/* TEXTO */
+
+p{
+  font-size:20px;
+  line-height:1.6;
+  margin:0 0 22px;
+  font-weight:600;
+}
+
+/* TIMER */
+
+.countdown{
+  background:rgba(255,0,0,.25);
+  border:3px solid #ff0000;
+  padding:16px;
+  border-radius:16px;
+  margin:24px 0;
+  font-size:24px;
+  font-weight:900;
+  text-shadow:1px 1px 4px rgba(0,0,0,.8);
+  box-shadow:0 0 25px rgba(255,0,0,.3);
+}
+
+/* PREÇO ANTIGO */
+
+.old-price{
+  font-size:30px;
+  color:#ff4d4d;
+  text-decoration:line-through;
+  font-weight:900;
+  margin-top:10px;
+  opacity:.9;
+}
+
+/* PREÇO */
+
+.price{
+  font-size:72px;
+  color:#00ff66;
+  margin:8px 0;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 18px rgba(0,255,102,.6);
+}
+
+/* GARANTIA */
+
+.guarantee{
+  font-size:18px;
+  line-height:1.8;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+/* BOTÃO */
+
+button{
+  width:100%;
+  padding:24px;
+  font-size:24px;
+  background:linear-gradient(135deg,#00ff66,#00cc55);
+  color:black;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  animation:pulse 1.5s infinite;
+  margin-bottom:18px;
+  box-shadow:0 8px 30px rgba(0,255,102,.5);
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* ADIÇÃO: SELOS DE PAGAMENTO */
+.payment-seals{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:32px;
+  flex-wrap:wrap;
+}
+
+.payment-seals span{
+  background:rgba(255,255,255,.12);
+  padding:8px 14px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+/* SEÇÕES */
+
+.section{
+  background:rgba(255,255,255,.10);
+  border:2px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  padding:24px;
+  margin:24px 0;
+  text-align:left;
+  backdrop-filter:blur(4px);
+  box-shadow:0 0 20px rgba(255,255,255,.04);
+}
+
+.section h3{
+  font-size:32px;
+  margin:0 0 22px;
+  color:#00ff66;
+  text-align:center;
+  font-weight:900;
+  text-shadow:2px 2px 8px rgba(0,0,0,.9);
+}
+
+/* ADIÇÃO: BÔNUS */
+.bonus-box{
+  background:linear-gradient(135deg, rgba(255,215,0,.15), rgba(255,165,0,.15));
+  border:2px solid #ffd700;
+  border-radius:18px;
+  padding:18px;
+  margin:18px 0;
+}
+
+.bonus-box h4{
+  font-size:24px;
+  margin:0 0 10px;
+  color:#ffd700;
+  text-align:center;
+  font-weight:900;
+}
+
+.bonus-box p{
+  font-size:18px;
+  text-align:center;
+  margin:0;
+  font-weight:600;
+}
+
+/* ADIÇÃO: PROVA SOCIAL */
+.social-proof{
+  text-align:center;
+  font-size:20px;
+  color:#00ff66;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+/* ADIÇÃO: GARANTIA BOX */
+.guarantee-box{
+  background:rgba(0,255,102,.12);
+  border:3px solid #00ff66;
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+  margin:24px 0;
+}
+
+.guarantee-box h4{
+  font-size:28px;
+  margin:0 0 12px;
+  color:#00ff66;
+  font-weight:900;
+}
+
+.guarantee-box p{
+  font-size:18px;
+  margin:0;
+  font-weight:600;
+}
+
+/* BENEFÍCIOS - AJUSTADO */
+.benefits{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.benefits li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:22px;
+  line-height:1.7;
+  margin:20px 0;
+  font-weight:700;
+  padding-left:0;
+}
+
+/* NOVO: Ícone check verde */
+.icon-check{
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  background:#00ff66;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:#000;
+  font-weight:900;
+}
+
+/* NOVO: Ícone X vermelho */
+.icon-cross{
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  background:#ff5555;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:#fff;
+  font-weight:900;
+}
+
+/* DEPOIMENTOS */
+
+.testimonial{
+  background:rgba(255,255,255,.08);
+  border-left:5px solid #00ff66;
+  padding:20px;
+  margin:18px 0;
+  border-radius:16px;
+  font-size:20px;
+  line-height:1.7;
+  font-style:italic;
+  font-weight:700;
+}
+
+/* FAQ */
+
+.faq-item{
+  margin:22px 0;
+  border-bottom:1px solid rgba(255,255,255,.15);
+  padding-bottom:18px;
+}
+
+.faq-item strong{
+  font-size:22px;
+  display:block;
+  margin-bottom:10px;
+  color:#fff;
+  font-weight:900;
+}
+
+.faq-item p{
+  font-size:18px;
+  margin-top:0;
+  line-height:1.7;
+}
+
+/* POPUP - AJUSTADO z-index */
+.popup{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(120px);
+  background:#111;
+  border:2px solid #00ff66;
+  padding:16px 20px;
+  border-radius:16px;
+  font-size:15px;
+  z-index:9999;
+  opacity:0;
+  max-width:340px;
+  width:90%;
+  font-weight:bold;
+  box-shadow:0 0 25px rgba(0,255,102,.35);
+  transition:
+    transform .5s ease,
+    opacity .5s ease;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes pulse{
+ 0%{transform:scale(1);}
+ 50%{transform:scale(1.03);}
+ 100%{transform:scale(1);}
+}
+
+@keyframes pulseBadge{
+ 0%{transform:scale(1);}
+ 50%{transform:scale(1.05);}
+ 100%{transform:scale(1);}
+}
+
+@keyframes vibrate{
+ 0%{transform:translateX(-50%) translateY(0) rotate(0);}
+ 20%{transform:translateX(-49%) translateY(0) rotate(-1deg);}
+ 40%{transform:translateX(-51%) translateY(0) rotate(1deg);}
+ 60%{transform:translateX(-49%) translateY(0) rotate(-1deg);}
+ 80%{transform:translateX(-51%) translateY(0) rotate(1deg);}
+ 100%{transform:translateX(-50%) translateY(0) rotate(0);}
+}
+
+/* MOBILE */
+
+@media (max-width:600px){
+
+  .container{
+    padding:20px 15px 40px;
+  }
+
+  h1{
+    font-size:34px;
+  }
+
+  p{
+    font-size:18px;
+  }
+
+  .countdown{
+    font-size:20px;
+    padding:14px;
+  }
+
+  .old-price{
+    font-size:24px;
+  }
+
+  .price{
+    font-size:58px;
+  }
+
+  .guarantee{
+    font-size:16px;
+  }
+
+  button{
+    font-size:20px;
+    padding:20px;
+  }
+
+  .section h3{
+    font-size:26px;
+  }
+
+  .benefits li{
+    font-size:18px;
+  }
+
+  .testimonial{
+    font-size:17px;
+  }
+
+  .faq-item strong{
+    font-size:20px;
+  }
+
+  .faq-item p{
+    font-size:16px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+  <div class="badge">
+    🔥 OFERTA LIMITADA
+  </div>
+
+  <h1>
+    Marketing Digital Para Iniciantes
+  </h1>
+
+  <p>
+    Descubra como pessoas comuns estão a ganhar dinheiro online usando apenas o celular e estratégias simples de marketing digital.
+  </p>
+
+  <div class="countdown">
+    ⏳ Oferta termina em:
+    <span id="timer">15:00</span>
+  </div>
+
+  <div class="old-price">
+    DE 750 MZN
+  </div>
+
+  <div class="price">
+    258 MZN
+  </div>
+
+  <div class="guarantee">
+    ✅ Acesso imediato ao ebook<br>
+    ✅ Método simples para iniciantes<br>
+    ✅ Suporte direto no WhatsApp<br>
+    ✅ Garantia total de 7 dias
+  </div>
+
+  <button id="btnPagar">
+    🔥 QUERO ACESSO IMEDIATO
+  </button>
+
+  <!-- ADIÇÃO: SELOS DE PAGAMENTO -->
+  <div class="payment-seals">
+    <span>💳 M-Pesa</span>
+    <span>💳 e-Mola</span>
+    <span>🔒 Pagamento Seguro</span>
+  </div>
+
+  <!-- ADIÇÃO: BÔNUS 24H -->
+  <div class="section">
+    <h3>🎁 Bônus Exclusivo 24h</h3>
+    <div class="bonus-box">
+      <h4>Bônus 1: Pack de 50 Legendas Prontas</h4>
+      <p>Economiza horas criando posts. Valor real: 500 MZN - Hoje grátis!</p>
+    </div>
+    <div class="bonus-box">
+      <h4>Bônus 2: Lista de 100 Produtos Vendáveis</h4>
+      <p>Produtos que já vendem muito em Moçambique. Valor real: 300 MZN - Hoje grátis!</p>
+    </div>
+  </div>
+
+  <!-- BENEFÍCIOS -->
+  <div class="section">
+    <h3>O Que Vais Descobrir Dentro do Ebook</h3>
+    <ul class="benefits">
+      <li>Como começar no marketing digital do absoluto zero</li>
+      <li>Como vender produtos usando apenas a internet</li>
+      <li>Como atrair clientes sem precisar aparecer</li>
+      <li>Como criar renda online usando só o celular</li>
+      <li>Estratégias usadas por pessoas que faturam online</li>
+    </ul>
+  </div>
+
+  <!-- ADIÇÃO: PARA QUEM É - AJUSTADO -->
+  <div class="section">
+    <h3>Para Quem É Este Ebook</h3>
+    <ul class="benefits">
+      <li>
+        <span class="icon-check">✓</span>
+        Para quem quer começar do zero sem saber nada
+      </li>
+      <li>
+        <span class="icon-check">✓</span>
+        Para quem quer ganhar dinheiro com o celular
+      </li>
+      <li>
+        <span class="icon-check">✓</span>
+        Para quem já tentou e não conseguiu vender
+      </li>
+    </ul>
+    
+    <h3 style="margin-top:28px; color:#ff5555;">Para Quem NÃO É</h3>
+    <ul class="benefits">
+      <li>
+        <span class="icon-cross">✕</span>
+        Para quem quer ficar rico da noite pro dia
+      </li>
+      <li>
+        <span class="icon-cross">✕</span>
+        Para quem não quer colocar em prática
+      </li>
+    </ul>
+  </div>
+
+  <!-- DEPOIMENTOS -->
+  <div class="section">
+    <h3>Resultados de Quem Já Começou</h3>
+    <div class="social-proof">🔥 127 pessoas já compraram esta semana</div>
+    <div class="testimonial">
+      "Eu não sabia nada sobre vendas online. Depois deste ebook consegui minha primeira venda em poucos dias."
+      — João M.
+    </div>
+    <div class="testimonial">
+      "Comecei usando apenas o meu telefone e hoje já consigo clientes online."
+      — Ana C.
+    </div>
+    <div class="testimonial">
+      "Eu não sabia nada de internet e já fiz 1200 MZN na primeira semana!"
+      — Carlos T.
+    </div>
+  </div>
+
+  <!-- ADIÇÃO: GARANTIA VISUAL -->
+  <div class="guarantee-box">
+    <h4>🛡️ Garantia Incondicional 7 Dias</h4>
+    <p>Se em 7 dias achares que o ebook não valeu, devolvemos 100% do teu dinheiro. Sem perguntas, sem burocracia.</p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <h3>Perguntas Frequentes</h3>
+    <div class="faq-item">
+      <strong>Preciso saber informática?</strong>
+      <p>Não. O ebook foi criado para iniciantes e qualquer pessoa consegue acompanhar.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Quando recebo o acesso?</strong>
+      <p>Imediatamente após o pagamento aprovado.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Preciso de computador?</strong>
+      <p>Não. Pode aprender e aplicar tudo usando apenas o celular.</p>
+    </div>
+    <div class="faq-item">
+      <strong>E se eu não gostar?</strong>
+      <p>Tens 7 dias de garantia total. Se não gostares, devolvemos o teu dinheiro.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Tem suporte?</strong>
+      <p>Sim. Tens suporte direto comigo no WhatsApp para tirar dúvidas.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup"></div>
+
+<!-- SOM - Removi preload auto pra evitar bloqueio -->
+<audio id="popupSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a7f7c2b1.mp3?filename=success-1-6297.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  // TIMER - AJUSTADO
+  let time = parseInt(localStorage.getItem('timer')) || 15 * 60;
+  const timerEl = document.getElementById("timer");
+
+  function updateTimer(){
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+    timerEl.textContent = `${m}:${s < 10 ? "0" : ""}${s}`;
+
+    if(time > 0){
+      time--;
+      localStorage.setItem('timer', time);
+    } else {
+      time = 15 * 60;
+      localStorage.setItem('timer', time);
+    }
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // POPUP - AJUSTADO
+  const popup = document.getElementById("popup");
+  const sound = document.getElementById("popupSound");
+
+  const names = [
+    "João de Maputo",
+    "Maria de Nampula", 
+    "Carlos da Beira",
+    "Ana de Quelimane",
+    "Pedro de Tete"
+  ];
+
+  function showPopup(){
+    const name = names[Math.floor(Math.random() * names.length)];
+    popup.textContent = `🔥 ${name} acabou de comprar este ebook`;
+
+    // MOSTRAR POPUP
+    popup.style.opacity = "1";
+    popup.style.transform = "translateX(-50%) translateY(0)";
+    popup.style.animation = "vibrate .25s linear 2";
+
+    // SOM - só tenta tocar, se falhar não quebra o resto
+    if(sound){
+      sound.currentTime = 0;
+      sound.play().catch(()=>{});
+    }
+
+    // VIBRAÇÃO TELEMÓVEL
+    if(navigator.vibrate){
+      navigator.vibrate([120,50,120]);
+    }
+
+    // ESCONDER
+    setTimeout(()=>{
+      popup.style.opacity = "0";
+      popup.style.transform = "translateX(-50%) translateY(120px)";
+    }, 4000);
+  }
+
+  // Mostra o primeiro popup 3s depois de carregar
+  setTimeout(showPopup, 3000);
+  setInterval(showPopup, 7000);
+
+  // BOTÃO PAGAR
+  document.getElementById("btnPagar").addEventListener("click",function(){
+    window.location.href = "https://ratixpay.co.mz/checkout.html?produto=NLXBYI6RH";
+  });
+
+});
+
+</script>
+
+</body>
+</html>
